@@ -4,6 +4,10 @@
     padding: 0;
 }
 
+:root{
+  scroll-behavior: smooth;
+}
+
 body{
    display: flex;
    flex-direction: column;
@@ -63,9 +67,92 @@ a{
     height: 45px;
 }
 
+@media (max-width: 1200px) {
+    .logo {
+        order: 1;
+    }
+
+    .header-social-links {
+        order: 2;
+    }
+
+    .navmenu {
+        order: 3;
+    }
+}
+
 @media (min-width: 1200px) {
   .navmenu {
     padding: 0;
+  }
+
+  .navmenu ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    align-items: center;
+  }
+
+  .navmenu li {
+    position: relative;
+  }
+
+  .navmenu>ul>li {
+    white-space: nowrap;
+    padding: 15px 14px;
+  }
+
+  .navmenu>ul>li:last-child {
+    padding-right: 0;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    color: crimson;
+    font-size: 15px;
+    padding: 0 2px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+    position: relative;
+  }
+
+  .navmenu a i,
+  .navmenu a:focus i {
+    font-size: 12px;
+    line-height: 0;
+    margin-left: 5px;
+    transition: 0.3s;
+  }
+
+  .navmenu>ul>li>a:before {
+    content: "";
+    position: absolute;
+    height: 2px;
+    bottom: -6px;
+    left: 0;
+    background-color: crimson;
+    visibility: hidden;
+    width: 0px;
+    transition: all 0.3s ease-in-out 0s;
+  }
+
+  .navmenu a:hover:before,
+  .navmenu li:hover>a:before,
+  .navmenu .active:before {
+    visibility: visible;
+    width: 25px;
+  }
+
+  .navmenu li:hover>a,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: crimson;
   }
 }
 .navmenu{
@@ -78,6 +165,7 @@ a{
 
 @media (max-width: 1199px) {
   .mobile-nav-toggle {
+    color: black;
     font-size: 28px;
     line-height: 0;
     margin-right: 10px;
@@ -98,10 +186,86 @@ a{
     padding: 10px 0;
     margin: 0;
     border-radius: 6px;
+    background-color: rgb(248, 181, 194); 
+    border: 1px solid color-mix(in srgb, black 10%, transparent 90%);
     box-shadow: none;
     overflow-y: auto;
     transition: 0.3s;
     z-index: 9998;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    color: black;
+    padding: 10px 20px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+  }
+
+  .navmenu a i,
+  .navmenu a:focus i {
+    font-size: 12px;
+    line-height: 0;
+    margin-left: 5px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: 0.3s;
+    background-color: color-mix(in srgb, crimson, transparent 90%);
+  }
+
+  .navmenu a i:hover,
+  .navmenu a:focus i:hover {
+    background-color: crimson;
+    color: black;
+  }
+
+  .navmenu a:hover,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: crimson;
+  }
+
+  .navmenu .active i,
+  .navmenu .active:focus i {
+    background-color: crimson;
+    color: black;
+    transform: rotate(180deg);
+  }
+
+  .mobile-nav-active {
+    overflow: hidden;
+  }
+
+  .mobile-nav-active .mobile-nav-toggle {
+    color: #ffa0c0;
+    position: absolute;
+    font-size: 32px;
+    top: 15px;
+    right: 15px;
+    margin-right: 0;
+    z-index: 9999;
+  }
+
+  .mobile-nav-active .navmenu {
+    position: fixed;
+    overflow: hidden;
+    inset: 0;
+    background: black;
+    transition: 0.3s;
+  }
+
+  .mobile-nav-active .navmenu>ul {
+    display: block;
   }
 
   .mobile-nav-toggle {
@@ -130,12 +294,6 @@ li{
   font-family:  'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
   font-size: 22px;
 }
-.navmenu a:hover{
-  color: crimson;
-  text-decoration: underline;
-  text-decoration-color: crimson;
-  text-decoration-thickness: 2px;
-}
 
 .twitter-x-img, 
 .instagram-img,
@@ -150,19 +308,7 @@ li{
 }
 
 
-@media (max-width: 1200px) {
-    .logo {
-        order: 1;
-    }
 
-    .header-social-links {
-        order: 2;
-    }
-
-    .navmenu {
-        order: 3;
-    }
-}
 
 .main{
   padding-bottom: 0;
@@ -275,6 +421,8 @@ footer{
   position: sticky;
   height: fit-content;
 }
+
+
 
 .copyright-text-center{
   display: flex;
@@ -551,20 +699,23 @@ footer{
 
 .portfolio-main{
   display: grid;
-  margin-top: 60px;
-  background: radial-gradient(pink, rgb(247, 79, 107), crimson, rgb(247, 48, 48), rgb(250, 60, 39), rgb(238, 36, 36));
+  height: max-content;
+  margin-bottom: 3rem;
+  padding: 2rem;
 }
 
 .section-p{
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: auto;
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  row-gap: 2rem;
+  column-gap: 2rem;
+  margin-left: 2rem;
 }
 
+
 .box-img{
-  height: 300px;
-  width: 250px;
+  height: 18.75rem;
+  width: 14rem;
 }
 
 .footer-p {
@@ -575,6 +726,7 @@ footer{
   padding: 30px;
   position: sticky;
   height: fit-content;
+  margin-top: 0;
 }
 
 /* Portfolio Page */
